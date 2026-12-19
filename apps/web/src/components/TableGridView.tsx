@@ -312,20 +312,18 @@ export function TableGridView({
 
   const ghostRow = renderGhostRow?.({ showLeadColumn, leadSticky, sticky });
 
-  const contentWidth = fieldWidths.reduce((sum, width) => sum + width, leadWidth + TABLE_ACTION_WIDTH);
-
   return (
     <table
       ref={tableRef}
       className="min-w-full table-fixed border-separate border-spacing-0"
-      style={{ width: contentWidth }}
+      style={{ width: fieldWidths.reduce((sum, width) => sum + width, leadWidth + TABLE_ACTION_WIDTH) }}
       data-row-height={rowHeight}
       aria-rowcount={rows.length + 1 + (ghostRow ? 1 : 0)}
     >
       <colgroup>
         <col style={{ width: TABLE_LEAD_WIDTH }} />
         {gridFields.map((field, index) => <col key={field.id} style={{ width: fieldWidths[index] }} />)}
-        <col data-table-trailing-col="" />
+        <col style={{ width: TABLE_ACTION_WIDTH }} />
       </colgroup>
       <thead
         data-reordering={drag.marker ? "" : undefined}
@@ -387,12 +385,8 @@ export function TableGridView({
               </th>
             </TableColumnMenu>
           ))}
-          <th scope="col" className="border-b border-[var(--workspace-divider)] px-0 py-1 text-left">
-            {renderAddFieldHeader && (
-              <div className="flex w-10 items-center justify-center">
-                {renderAddFieldHeader()}
-              </div>
-            )}
+          <th scope="col" className="border-b border-[var(--workspace-divider)] px-1 py-1 text-center">
+            {renderAddFieldHeader?.()}
           </th>
         </tr>
       </thead>
@@ -502,10 +496,8 @@ export function TableGridView({
                       )}
                     </td>
                   ))}
-                  <td className="border-b border-[var(--workspace-divider)] px-0 py-1 align-top">
-                    <div className="w-10">
-                      <TableRowActionsCell {...rowActions} />
-                    </div>
+                  <td className="border-b border-[var(--workspace-divider)] px-1 py-1 align-top">
+                    <TableRowActionsCell {...rowActions} />
                   </td>
                 </tr>
               </TableRowContextMenu>

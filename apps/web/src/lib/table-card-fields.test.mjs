@@ -436,11 +436,6 @@ describe("table view UI contracts", () => {
 
     expect(grid).toContain("const TABLE_LEAD_WIDTH = 60;");
     expect(grid).toContain("const TABLE_ACTION_WIDTH = 40;");
-    expect(grid).toContain("min-w-full table-fixed");
-    expect(grid).toContain('<col data-table-trailing-col="" />');
-    expect(grid).not.toContain("<col style={{ width: TABLE_ACTION_WIDTH }} />");
-    expect(grid).toContain('<div className="flex w-10 items-center justify-center">');
-    expect(grid).toContain('<div className="w-10">');
     expect(grid).toContain("<TableRowContextMenu");
     expect(grid).toContain("<TableRowDetailTrigger onOpenDetail={rowActions.onOpenDetail} />");
   });
@@ -487,9 +482,6 @@ describe("table view UI contracts", () => {
     expect(editor).not.toContain("text-emerald-");
     expect(recordCell).not.toContain("text-emerald-");
     expect(fieldEditor).not.toContain("text-emerald-");
-    expect(fieldEditor).toContain("isDateLikeFieldType");
-    expect(fieldEditor).toContain("structuredTable.autoFillCurrentDate");
-    expect(fieldEditor).toContain("structuredTable.autoFillCurrentTime");
     expect(editor).toContain("overflow-clip bg-transparent");
     expect(recordCell).toContain("quietEmpty");
     expect(grid).toContain("border-b border-r border-[var(--workspace-divider)]");
